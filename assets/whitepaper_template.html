@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>品类「看用户」专项白皮书模板｜醉清风客服团队</title>
+  <style>
+    :root {
+      /* 醉清风克制高级视觉规范（纯白底 + 醉清风粉点睛 + 深墨炭黑排版） */
+      --brand-pink: #e64d6a;
+      --brand-pink-deep: #c93252;
+      --brand-pink-pale: #fff2f5;
+      --brand-pink-border: #f8cbd5;
+      --ink-black: #191d24;
+      --ink-dark: #2c313a;
+      --ink-body: #474d59;
+      --ink-muted: #7c8492;
+      --line-light: #e7eaf0;
+      --line-mid: #d3d8e2;
+      --bg-canvas: #f3f4f7;
+      --bg-paper: #ffffff;
+      --bg-tint: #f8f9fb;
+      --teal-accent: #1f6f78;
+      --teal-pale: #eef7f8;
+      --amber-accent: #b45309;
+      --amber-pale: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-body);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 一键切换群内汇报版：自动隐藏所有 internal-only 内部敏感区块 */
+    body.public-mode .internal-only { display: none !important; }
+
+    /* 顶部极简导航条 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-black);
+      white-space: nowrap;
+    }
+    .brand-bar { width: 4px; height: 16px; border-radius: 2px; background: var(--brand-pink); }
+    .nav-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--brand-pink-deep); background: var(--brand-pink-pale); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line-mid); background: #fff; color: var(--ink-dark);
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 5px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn.primary { background: var(--ink-black); color: #fff; border-color: var(--ink-black); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .spinner {
+      width: 11px; height: 11px; border: 2px solid currentColor; border-top-color: transparent;
+      border-radius: 50%; display: none; animation: spin 0.7s linear infinite;
+    }
+    .btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 白皮书纸面画布 */
+    .wrapper { max-width: 1240px; margin: 0 auto; padding: 24px 20px 72px; }
+    .spread {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-light);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(20, 26, 38, 0.045);
+      padding: 36px 40px 32px;
+      margin-bottom: 24px;
+    }
+    .spread-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--line-light); padding-bottom: 16px; margin-bottom: 22px;
+    }
+    .spread-num {
+      font-size: 28px; font-weight: 900; color: var(--brand-pink); line-height: 1; margin-right: 12px;
+    }
+    .spread-title-wrap { display: flex; align-items: flex-start; }
+    .eyebrow { font-size: 11px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    h1, h2 { margin: 4px 0 0; color: var(--ink-black); }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    .tag {
+      font-size: 11.5px; font-weight: 700; color: var(--brand-pink-deep);
+      background: var(--brand-pink-pale); border: 1px solid var(--brand-pink-border);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* 通用网格与卡片 */
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      background: var(--bg-tint); border: 1px solid var(--line-light);
+      border-radius: 6px; padding: 16px 18px;
+    }
+    .kpi-num { font-size: 28px; font-weight: 900; color: var(--ink-black); margin: 6px 0; }
+    .kpi-num.pink { color: var(--brand-pink); }
+    .kpi-num.teal { color: var(--teal-accent); }
+    .quote-strip {
+      background: var(--brand-pink-pale); border-left: 3px solid var(--brand-pink);
+      padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 13px; margin-top: 16px;
+    }
+
+    /* 质检仪表盘 */
+    .qc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .qc-item { border: 1px solid var(--line-light); border-radius: 6px; padding: 14px 16px; background: #fff; }
+    .qc-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink-black); }
+    .qc-bar-bg { height: 7px; background: var(--line-light); border-radius: 99px; margin: 8px 0; overflow: hidden; }
+    .qc-bar-fill { height: 100%; background: var(--brand-pink); border-radius: 99px; }
+    .qc-bar-fill.teal { background: var(--teal-accent); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
+      border-radius: 4px; margin-right: 6px;
+    }
+    .badge.red { background: var(--brand-pink-pale); color: var(--brand-pink-deep); }
+    .badge.ok { background: var(--teal-pale); color: var(--teal-accent); }
+    .badge.warn { background: var(--amber-pale); color: var(--amber-accent); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid var(--line-light); padding: 10px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-tint); color: var(--ink-dark); font-weight: 700; }
+
+    .source-foot {
+      margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--line-mid);
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .qc-grid { grid-template-columns: 1fr; }
+      .spread { padding: 24px 20px; }
+    }
+    @media print {
+      .topbar { display: none; }
+      body { background: #fff; }
+      .spread { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title"><span class="brand-bar"></span>【品类名称】「看用户」专项白皮书</div>
+      <nav class="nav-links">
+        <a href="#s1">01 画像与四格</a>
+        <a href="#s2">02 旅程与因果</a>
+        <a href="#s3">03 细分品类</a>
+        <a href="#s4">04 买前vs买后</a>
+        <a href="#s5">05 竞品vs自有</a>
+        <a href="#s6" class="internal-only">06 质检与风险</a>
+        <a href="#s7">07 标准与行动</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="toggleModeBtn" class="btn primary" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">切换群内汇报版</span>
+        </button>
+        <button id="printBtn" class="btn" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">打印 / 导出 PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- 封面 / 执行摘要 -->
+    <section class="spread">
+      <div class="spread-header">
+        <div>
+          <div class="eyebrow">CATEGORY USER INSIGHT WHITEPAPER · 客服部客户与经营反馈中枢</div>
+          <h1>【年度/项目名】·【品类名称】「看用户」深度研究与行动报告</h1>
+        </div>
+        <span class="tag">口径：YYYY-MM 至 YYYY-MM · 净口径</span>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="eyebrow">真买前决策未下单率</div>
+          <div class="kpi-num pink">XX.X%</div>
+          <div>剔除收货回访伪售前后净池（N = XXX 通）</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">核心高价值缺口占比</div>
+          <div class="kpi-num">XX.X%</div>
+          <div>同仓大牌标杆参照销量为自营 X.X 倍</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">买后 TOP 2 病灶合计</div>
+          <div class="kpi-num pink">XX.X%</div>
+          <div>已剥离错漏发/退差价等履约事务</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">确定性铁证最高成交率</div>
+          <div class="kpi-num teal">XX.X%</div>
+          <div>可复制到全线封口、选品图与检测公示</div>
+        </div>
+      </div>
+      <div class="quote-strip">
+        <strong>一页核心结论：</strong>在这里用 2–3 句话直接给出管理层结论（先结论、再证据、后动作；不炫数据量、不写过程迭代词）。
+      </div>
+    </section>
+
+    <!-- 01 画像与购买决定四格 -->
+    <section class="spread" id="s1">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">01</div>
+          <div>
+            <div class="eyebrow">4A PERSONA &amp; PURCHASE DECISION MATRIX</div>
+            <h2>看见具体的人：生命周期 × 购买决定观察四格</h2>
+          </div>
+        </div>
+        <span class="tag">打破空洞人口学标签</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <strong>客群 A｜【具象生活切片名称】</strong>
+          <p><span class="badge ok">数据实证</span>触发场景 → 期望结果 → 顾虑阻力 → 比较标准</p>
+        </div>
+        <div class="card">
+          <strong>客群 B｜【具象生活切片名称】</strong>
+          <p><span class="badge ok">数据实证</span>触发场景 → 期望结果 → 顾虑阻力 → 比较标准</p>
+        </div>
+        <div class="card">
+          <strong>客群 C｜【具象生活切片名称】</strong>
+          <p><span class="badge warn">含会议假设·待 1v1 验证</span>触发场景 → 期望结果 → 顾虑阻力 → 比较标准</p>
+        </div>
+      </div>
+      <div class="source-foot"><span>数据源：数据包 Sheet 01 / 原数据 4</span><span>01 / 07</span></div>
+    </section>
+
+    <!-- 02 旅程与因果 -->
+    <section class="spread" id="s2">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">02</div>
+          <div>
+            <div class="eyebrow">6-STEP JOURNEY &amp; CAUSAL INSIGHT CHAINS</div>
+            <h2>5W2H 买用错位、6 步动态旅程与策略级因果洞察链</h2>
+          </div>
+        </div>
+        <span class="tag">通过真假洞察三问门禁</span>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <strong>因果链 ①｜【看似矛盾的行为标题】</strong>
+          <p>01 场景 → 02 目标 → 03 限制 → 04 看似矛盾的行为 → <strong>品牌破局动作</strong></p>
+        </div>
+        <div class="card">
+          <strong>因果链 ②｜【看似矛盾的行为标题】</strong>
+          <p>01 场景 → 02 目标 → 03 限制 → 04 看似矛盾的行为 → <strong>品牌破局动作</strong></p>
+        </div>
+      </div>
+      <div class="source-foot"><span>数据源：数据包 Sheet 01 / 03 / 04</span><span>02 / 07</span></div>
+    </section>
+
+    <!-- 03 细分品类 -->
+    <section class="spread" id="s3">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">03</div>
+          <div>
+            <div class="eyebrow">SEGMENT BENCHMARK</div>
+            <h2>细分品类真实表现与同仓大牌标杆参照</h2>
+          </div>
+        </div>
+        <span class="tag">独立零售正装净口径</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>细分品类</th><th>原始售后率 / 净售后率 / 净品质（单/万件）</th><th>真实购买任务</th><th>同仓大牌标杆参照</th><th>1v1 电话待补盲区</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>品类 1（示例）</td><td>X.XX% / X.XX% / XX.X 单/万件</td><td>填写买前与买后实证任务</td><td>同口径对照大牌表现</td><td>填写待 1v1 验证问题</td></tr>
+          <tr><td>【单列】随单赠品/配套</td><td>表观近 0% / 评价区真差评 XX%</td><td>警惕赠品反噬正装复购</td><td>—</td><td>验证理想赠品形态</td></tr>
+        </tbody>
+      </table>
+      <div class="source-foot"><span>数据源：数据包 Sheet 02 / 08</span><span>03 / 07</span></div>
+    </section>
+
+    <!-- 04 买前 vs 买后 -->
+    <section class="spread" id="s4">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">04</div>
+          <div>
+            <div class="eyebrow">PRE-SALE LOSS VS POST-SALE DEFECTS</div>
+            <h2>售前流失漏斗 vs 买后品质病灶严格隔离对照</h2>
+          </div>
+        </div>
+        <span class="tag">售前不混售后 · 剥离履约事务</span>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <strong>买前决策卡点 TOP（回答想要什么、卡在哪）</strong>
+          <p>1. 安全/成分/适用人群顾虑（未下单率 XX%）<br/>2. 选款区别与使用边界不清（未下单率 XX%）</p>
+        </div>
+        <div class="card">
+          <strong>买后真实品质病灶 TOP（回答产品出了什么问题）</strong>
+          <p>1. 包材密封/漏液/难挤（占比 XX%）<br/>2. 体感刺激/过敏不适（占比 XX%）</p>
+        </div>
+      </div>
+      <div class="source-foot"><span>数据源：数据包 Sheet 03 / 04 / 06</span><span>04 / 07</span></div>
+    </section>
+
+    <!-- 05 竞品 vs 自有成分 -->
+    <section class="spread" id="s5">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">05</div>
+          <div>
+            <div class="eyebrow">FORMULA &amp; MATERIAL BENCHMARK</div>
+            <h2>市场 TOP 竞品 vs 自有货盘风险成分四级平行对照</h2>
+          </div>
+        </div>
+        <span class="tag">红线禁添 / 高危清退 / 分层控标 / 温和替代</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>风险分级</th><th>成分/材质类别</th><th>市场他牌</th><th>自有货盘</th><th>影响与现产核实状态</th><th>整改/台账刷新动作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge red">红线禁添</span></td><td>高危禁添项示例</td><td>X.X%</td><td><span class="badge ok">0%（已停用）</span></td><td>若产研确认已停用，明确标注旧台账滞后</td><td>刷新台账 + 详情页 + 留存新批次凭证</td></tr>
+          <tr><td><span class="badge warn">高危清退</span></td><td>旧体系示例</td><td>XX.X%</td><td>XX.X%</td><td>影响体验的核心原因</td><td>分价格带替代方案</td></tr>
+        </tbody>
+      </table>
+      <div class="source-foot"><span>数据源：数据包 Sheet 09 / 10 / 11</span><span>05 / 07</span></div>
+    </section>
+
+    <!-- 06 质检与硬风险（仅内部完整版可见，切群内版自动隐藏） -->
+    <section class="spread internal-only" id="s6">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">06</div>
+          <div>
+            <div class="eyebrow">QC DASHBOARD · 内部完整版专属（切群内汇报版自动隐藏）</div>
+            <h2>核心质检项目覆盖率仪表盘与原件硬风险提示</h2>
+          </div>
+        </div>
+        <span class="tag">按商品条码去重 · 原件 100% OCR 实扫</span>
+      </div>
+      <div class="qc-grid">
+        <div class="qc-item">
+          <div class="qc-top"><span>1. 基础合规项（示例）</span><span>80.8%</span></div>
+          <div class="qc-bar-bg"><div class="qc-bar-fill teal" style="width: 80.8%;"></div></div>
+          <div><span class="badge ok">已核验</span>在此填写有效覆盖数、超标/不符合明细（仅内部可见）。</div>
+        </div>
+        <div class="qc-item">
+          <div class="qc-top"><span>2. 进阶安全项（示例）</span><span>0.0%</span></div>
+          <div class="qc-bar-bg"><div class="qc-bar-fill" style="width: 0%;"></div></div>
+          <div><span class="badge red">存量空白</span>在此填写缺失风险与补测优先级。</div>
+        </div>
+      </div>
+      <div class="source-foot"><span>数据源：私发品控/产研核查清单 Excel（严禁直接对外公示）</span><span>06 / 07</span></div>
+    </section>
+
+    <!-- 07 标准与行动闭环 -->
+    <section class="spread" id="s7">
+      <div class="spread-header">
+        <div class="spread-title-wrap">
+          <div class="spread-num">07</div>
+          <div>
+            <div class="eyebrow">STANDARDS, ACTIONS &amp; DATA INDEX</div>
+            <h2>分价格带标准、跨部门落地动作与底层数据源验证索引</h2>
+          </div>
+        </div>
+        <span class="tag">产研 · 渠道 · 客服三端闭环</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><strong>给产品 / 产研侧</strong><p>分价格带理化指标、配方 5 模块调优与包材内封口。</p></div>
+        <div class="card"><strong>给渠道 / 运营侧</strong><p>首屏《3 秒选品图》、卖点统一与试用装包退机制。</p></div>
+        <div class="card"><strong>客服端自主落地</strong><p>高危应答卡、随箱用法卡、50 人盲测与 30 天 VOC 预警。</p></div>
+      </div>
+      <div class="source-foot"><span>底层数据源验证索引：将每章结论精确映射到对应 Excel 文件名与 Sheet 名</span><span>07 / 07</span></div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * 绑定带防抖和转圈等待状态的按钮交互，防止重复点击。
+     * @param {HTMLButtonElement} btn 目标按钮元素
+     * @param {Function} action 点击后执行的业务逻辑
+     */
+    function bindDebouncedButton(btn, action) {
+      let busy = false;
+      btn.addEventListener("click", () => {
+        if (busy) return;
+        busy = true;
+        btn.disabled = true;
+        btn.classList.add("loading");
+        setTimeout(() => {
+          try {
+            action();
+          } finally {
+            btn.classList.remove("loading");
+            btn.disabled = false;
+            busy = false;
+          }
+        }, 180);
+      });
+    }
+
+    // 切换「群内汇报版 / 内部完整版」按钮
+    const toggleBtn = document.getElementById("toggleModeBtn");
+    const toggleLabel = toggleBtn.querySelector(".btn-label");
+    bindDebouncedButton(toggleBtn, () => {
+      const isPublic = document.body.classList.toggle("public-mode");
+      toggleLabel.textContent = isPublic ? "返回内部完整版" : "切换群内汇报版";
+    });
+
+    // 打印 / 导出 PDF 按钮
+    const printBtn = document.getElementById("printBtn");
+    bindDebouncedButton(printBtn, () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
