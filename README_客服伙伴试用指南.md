@@ -4,6 +4,16 @@
 
 ---
 
+## 从回访到跨部门行动
+
+按[访谈与分工说明](references/03_communication-and-sop.md)区分邀约、同意、接通、有效、实际使用。内部白皮书的切换按钮只供预览，原文件仍含内部资料。准备群内简报时，在仓库外另建一份[汇总输入](assets/brief.example.json)，人工审核后运行以下命令（Python 3.9+，仅标准库）。
+
+```sh
+python3 scripts/build_brief.py assets/brief.example.json brief.html
+```
+
+输出文件须用新名字。生成器只提取审核通过的标题、范围、人数和标记为 share 的发现，不能判断文字是否敏感。发出前按[交付检查](references/04_whitepaper-design-logic.md)核对。演示数据均为虚构。
+
 ## 一、怎么启用（任选你正在用的工具）
 
 1. **Antigravity / Codex / Claude Code 本机用户**：
@@ -28,7 +38,7 @@
 > 产研刚反馈说“XX 成分今年中就已经停用了，只是旧表没更新”。请按 `zqf-category-user-insight` 的沟通规范，帮我把报告里的风险定性修正为“台账滞后待刷新”，列出需要商管和客服同步更新的动作，并给我一段可直接转发给产研的简短回复。
 
 ### 示例 5：把分析稿做成醉清风白皮书 HTML 汇报页
-> 请按 `zqf-category-user-insight` 的白皮书设计规范，把这份分析结论做成单文件可离线打开的 HTML 汇报页：用醉清风克制高级色系、去大表格化，右上角带「内部完整版 / 群内汇报版」一键切换按钮，文末附底层数据源验证索引。
+> 请按 `zqf-category-user-insight` 的白皮书设计规范，把这份分析结论做成单文件可离线打开的 HTML 汇报页：用醉清风克制高级色系、去大表格化，右上角带内部预览按钮，文末附底层数据源验证索引。
 
 ---
 

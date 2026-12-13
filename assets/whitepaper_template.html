@@ -37,7 +37,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 一键切换群内汇报版：自动隐藏所有 internal-only 内部敏感区块 */
+    /* 一键预览群内布局：自动隐藏所有 internal-only 内部敏感区块 */
     body.public-mode .internal-only { display: none !important; }
 
     /* 顶部极简导航条 */
@@ -178,7 +178,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title"><span class="brand-bar"></span>【品类名称】「看用户」专项白皮书</div>
+      <div class="brand-title"><span class="brand-bar"></span>内部底稿 · 请勿转发源文件</div>
       <nav class="nav-links">
         <a href="#s1">01 画像与四格</a>
         <a href="#s2">02 旅程与因果</a>
@@ -191,7 +191,7 @@
       <div class="topbar-actions">
         <button id="toggleModeBtn" class="btn primary" type="button">
           <span class="spinner" aria-hidden="true"></span>
-          <span class="btn-label">切换群内汇报版</span>
+          <span class="btn-label">预览群内布局</span>
         </button>
         <button id="printBtn" class="btn" type="button">
           <span class="spinner" aria-hidden="true"></span>
@@ -202,6 +202,7 @@
   </header>
 
   <main class="wrapper">
+    <p role="note">内部预览仅隐藏部分内容。群内分享请单独生成经审核的简报。</p>
     <!-- 封面 / 执行摘要 -->
     <section class="spread">
       <div class="spread-header">
@@ -264,7 +265,7 @@
           <p><span class="badge warn">含会议假设·待 1v1 验证</span>触发场景 → 期望结果 → 顾虑阻力 → 比较标准</p>
         </div>
       </div>
-      <div class="source-foot"><span>数据源：数据包 Sheet 01 / 原数据 4</span><span>01 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：数据包 Sheet 01 / 原数据 4</span><span>01 / 07</span></div>
     </section>
 
     <!-- 02 旅程与因果 -->
@@ -289,7 +290,7 @@
           <p>01 场景 → 02 目标 → 03 限制 → 04 看似矛盾的行为 → <strong>品牌破局动作</strong></p>
         </div>
       </div>
-      <div class="source-foot"><span>数据源：数据包 Sheet 01 / 03 / 04</span><span>02 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：数据包 Sheet 01 / 03 / 04</span><span>02 / 07</span></div>
     </section>
 
     <!-- 03 细分品类 -->
@@ -313,7 +314,7 @@
           <tr><td>【单列】随单赠品/配套</td><td>表观近 0% / 评价区真差评 XX%</td><td>警惕赠品反噬正装复购</td><td>—</td><td>验证理想赠品形态</td></tr>
         </tbody>
       </table>
-      <div class="source-foot"><span>数据源：数据包 Sheet 02 / 08</span><span>03 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：数据包 Sheet 02 / 08</span><span>03 / 07</span></div>
     </section>
 
     <!-- 04 买前 vs 买后 -->
@@ -338,7 +339,7 @@
           <p>1. 包材密封/漏液/难挤（占比 XX%）<br/>2. 体感刺激/过敏不适（占比 XX%）</p>
         </div>
       </div>
-      <div class="source-foot"><span>数据源：数据包 Sheet 03 / 04 / 06</span><span>04 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：数据包 Sheet 03 / 04 / 06</span><span>04 / 07</span></div>
     </section>
 
     <!-- 05 竞品 vs 自有成分 -->
@@ -362,7 +363,7 @@
           <tr><td><span class="badge warn">高危清退</span></td><td>旧体系示例</td><td>XX.X%</td><td>XX.X%</td><td>影响体验的核心原因</td><td>分价格带替代方案</td></tr>
         </tbody>
       </table>
-      <div class="source-foot"><span>数据源：数据包 Sheet 09 / 10 / 11</span><span>05 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：数据包 Sheet 09 / 10 / 11</span><span>05 / 07</span></div>
     </section>
 
     <!-- 06 质检与硬风险（仅内部完整版可见，切群内版自动隐藏） -->
@@ -389,7 +390,7 @@
           <div><span class="badge red">存量空白</span>在此填写缺失风险与补测优先级。</div>
         </div>
       </div>
-      <div class="source-foot"><span>数据源：私发品控/产研核查清单 Excel（严禁直接对外公示）</span><span>06 / 07</span></div>
+      <div class="source-foot internal-only"><span>数据源：私发品控/产研核查清单 Excel（严禁直接对外公示）</span><span>06 / 07</span></div>
     </section>
 
     <!-- 07 标准与行动闭环 -->
@@ -409,7 +410,7 @@
         <div class="card"><strong>给渠道 / 运营侧</strong><p>首屏《3 秒选品图》、卖点统一与试用装包退机制。</p></div>
         <div class="card"><strong>客服端自主落地</strong><p>高危应答卡、随箱用法卡、50 人盲测与 30 天 VOC 预警。</p></div>
       </div>
-      <div class="source-foot"><span>底层数据源验证索引：将每章结论精确映射到对应 Excel 文件名与 Sheet 名</span><span>07 / 07</span></div>
+      <div class="source-foot internal-only"><span>底层数据源验证索引：将每章结论精确映射到对应 Excel 文件名与 Sheet 名</span><span>07 / 07</span></div>
     </section>
   </main>
 
@@ -443,7 +444,7 @@
     const toggleLabel = toggleBtn.querySelector(".btn-label");
     bindDebouncedButton(toggleBtn, () => {
       const isPublic = document.body.classList.toggle("public-mode");
-      toggleLabel.textContent = isPublic ? "返回内部完整版" : "切换群内汇报版";
+      toggleLabel.textContent = isPublic ? "返回内部完整版" : "预览群内布局";
     });
 
     // 打印 / 导出 PDF 按钮

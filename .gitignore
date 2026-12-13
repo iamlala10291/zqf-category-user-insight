@@ -3,3 +3,7 @@ Thumbs.db
 *.tmp
 *.bak
 *.zip
+
+__pycache__/
+*.pyc
+/brief.html

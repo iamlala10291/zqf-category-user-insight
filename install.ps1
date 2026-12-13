@@ -1,29 +1,32 @@
-﻿# 醉清风「看用户」品类洞察 Skill —— Windows PowerShell 一键安装脚本
-# 功能：将当前目录安装到本机 %USERPROFILE%\.agents\skills\ 与 %USERPROFILE%\.claude\skills\（如存在）
-
-$ErrorActionPreference = "Stop"
-$SkillName = "zqf-category-user-insight"
-$SrcDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-
-function Install-SkillToRoot {
-    param([string]$RootDir)
-    $TargetDir = Join-Path $RootDir $SkillName
-    New-Item -ItemType Directory -Force -Path $RootDir | Out-Null
-    if (Test-Path $TargetDir) {
-        Remove-Item -Recurse -Force $TargetDir
-    }
-    New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
-    foreach ($Item in @("SKILL.md", "README.md", "README_客服伙伴试用指南.md", "references", "assets")) {
-        Copy-Item -Recurse -Force (Join-Path $SrcDir $Item) (Join-Path $TargetDir $Item)
-    }
-    Write-Host "已安装到：$TargetDir"
+﻿param([string[]]$Roots)
+$ErrorActionPreference = 'Stop'
+$Name = 'zqf-category-user-insight'
+$Source = (Resolve-Path -LiteralPath $PSScriptRoot).Path
+if (!$Roots) {
+    $Roots = @((Join-Path $HOME '.agents/skills'))
+    if (Test-Path (Join-Path $HOME '.claude')) { $Roots += (Join-Path $HOME '.claude/skills') }
 }
-
-Install-SkillToRoot (Join-Path $env:USERPROFILE ".agents\skills")
-
-$ClaudeRoot = Join-Path $env:USERPROFILE ".claude"
-if (Test-Path $ClaudeRoot) {
-    Install-SkillToRoot (Join-Path $ClaudeRoot "skills")
+foreach ($Root in $Roots) {
+    $Dest = Join-Path $Root $Name
+    if (Test-Path -LiteralPath $Dest) {
+        if ((Resolve-Path -LiteralPath $Dest).Path -eq $Source) {
+            Write-Host "Already in place: $Dest"
+            continue
+        }
+        throw "Unchanged: $Dest exists. Review and back it up before upgrading."
+    }
+    New-Item -ItemType Directory -Force -Path $Root | Out-Null
+    New-Item -ItemType Directory -Path $Dest | Out-Null
+    foreach ($Item in @('SKILL.md', 'README.md', 'README_客服伙伴试用指南.md', 'references', 'scripts', 'assets')) {
+        if ($Item -eq 'scripts') {
+            $Scripts = Join-Path $Dest 'scripts'
+            New-Item -ItemType Directory -Path $Scripts | Out-Null
+            Get-ChildItem -LiteralPath (Join-Path $Source 'scripts') -File |
+                Where-Object { $_.Extension -eq '.py' -or $_.Name -eq 'input.example.json' } |
+                Copy-Item -Destination $Scripts
+        } else {
+            Copy-Item -LiteralPath (Join-Path $Source $Item) -Destination $Dest -Recurse
+        }
+    }
+    Write-Host "Installed: $Dest"
 }
-
-Write-Host "安装完成！重启 AI 工具会话即可自动识别 $SkillName。"

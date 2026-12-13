@@ -1,27 +1,33 @@
 #!/usr/bin/env bash
-# 醉清风「看用户」品类洞察 Skill —— macOS / Linux 一键安装脚本
-# 功能：将当前目录安装到本机 ~/.agents/skills/ 与 ~/.claude/skills/（如存在）
-
 set -euo pipefail
-
-SKILL_NAME="zqf-category-user-insight"
-SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
-
-# 安装到单个目标目录的辅助函数
-install_to_root() {
-  local root_dir="$1"
-  local target_dir="$root_dir/$SKILL_NAME"
-  mkdir -p "$root_dir"
-  rm -rf "$target_dir"
-  mkdir -p "$target_dir"
-  cp -R "$SRC_DIR/SKILL.md" "$SRC_DIR/README.md" "$SRC_DIR/README_客服伙伴试用指南.md" "$SRC_DIR/references" "$SRC_DIR/assets" "$target_dir/"
-  echo "已安装到：$target_dir"
+name="zqf-category-user-insight"
+src="$(cd "$(dirname "$0")" && pwd -P)"
+install_skill() {
+  local root="$1" dest="$1/$name"
+  mkdir -p "$root"
+  if [[ -e "$dest" || -L "$dest" ]]; then
+    if [[ -d "$dest" && "$(cd "$dest" && pwd -P)" == "$src" ]]; then
+      echo "Already in place: $dest"
+      return
+    fi
+    echo "Unchanged: $dest exists. Review and back it up before upgrading." >&2
+    return 1
+  fi
+  mkdir "$dest"
+  for item in SKILL.md README.md README_客服伙伴试用指南.md references scripts assets; do
+    if [[ "$item" == scripts ]]; then
+      mkdir "$dest/scripts"
+      cp "$src"/scripts/*.py "$dest/scripts/"
+      if [[ -f "$src/scripts/input.example.json" ]]; then cp "$src/scripts/input.example.json" "$dest/scripts/"; fi
+    else
+      cp -R "$src/$item" "$dest/"
+    fi
+  done
+  echo "Installed: $dest"
 }
-
-install_to_root "$HOME/.agents/skills"
-
-if [[ -d "$HOME/.claude" ]]; then
-  install_to_root "$HOME/.claude/skills"
+if [[ $# -gt 0 ]]; then
+  for root in "$@"; do install_skill "$root"; done
+else
+  install_skill "$HOME/.agents/skills"
+  if [[ -d "$HOME/.claude" ]]; then install_skill "$HOME/.claude/skills"; fi
 fi
-
-echo "安装完成！重启 AI 工具会话即可自动识别 $SKILL_NAME。"

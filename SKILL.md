@@ -9,6 +9,16 @@ description: 醉清风客服团队「看用户」品类深度洞察、配方质�
 
 ---
 
+## 从回访到跨部门行动
+
+按[访谈与分工说明](references/03_communication-and-sop.md)区分邀约、同意、接通、有效、实际使用。内部白皮书的切换按钮只供预览，原文件仍含内部资料。准备群内简报时，在仓库外另建一份[汇总输入](assets/brief.example.json)，人工审核后运行以下命令（Python 3.9+，仅标准库）。
+
+```sh
+python3 scripts/build_brief.py assets/brief.example.json brief.html
+```
+
+输出文件须用新名字。生成器只提取审核通过的标题、范围、人数和标记为 share 的发现，不能判断文字是否敏感。发出前按[交付检查](references/04_whitepaper-design-logic.md)核对。演示数据均为虚构。
+
 ## 一、快速路由（按当前任务按需加载，不一次全读）
 
 收到团队成员的需求后，先判断属于哪一类任务，**只加载对应的 `references/` 文档**：
@@ -18,7 +28,7 @@ description: 醉清风客服团队「看用户」品类深度洞察、配方质�
 | 做品类「看用户」洞察、售前流失/售后病灶分析、人群画像、用户旅程 | [references/01_analysis-methodology.md](references/01_analysis-methodology.md) | 四阶递进洞察报告、6 细分品类全景表、4 条因果洞察链 |
 | 做竞品 vs 自有成分/理化审计、质检报告覆盖率核查、台账错漏排查 | [references/02_qc-and-formula-audit.md](references/02_qc-and-formula-audit.md) | 风险成分四级对照表、8 项质检覆盖率仪表盘、私发品控核查清单 |
 | 写跨部门沟通稿（产品/产研/商管/渠道/管理层）、1v1 用户访谈 SOP、回应部门纠偏 | [references/03_communication-and-sop.md](references/03_communication-and-sop.md) | 群内版/私发版双轨沟通稿、1v1 访谈话术与回收表、纠偏回复话术 |
-| 做白皮书级 HTML 交互报告、信息图图表选型、单文件离线交付包 | [references/04_whitepaper-design-logic.md](references/04_whitepaper-design-logic.md) | 醉清风视觉规范 7-Spread 白皮书 HTML（含内部/群内一键切换） |
+| 做白皮书级 HTML 交互报告、信息图图表选型、单文件离线交付包 | [references/04_whitepaper-design-logic.md](references/04_whitepaper-design-logic.md) | 醉清风视觉规范 7-Spread 白皮书 HTML（含内部预览） |
 
 如果用户要求**从零做完一个品类的全链路专项**，按 `01 → 02 → 03 → 04` 顺序推进；如果只做其中某一环，只读对应参考文档直接交付。
 
@@ -43,7 +53,7 @@ description: 醉清风客服团队「看用户」品类深度洞察、配方质�
    - 分别输出可落地的动作清单：**给产品/产研**（分价格带配方与包材工程表）、**给渠道/运营**（首屏选品图与试错机制）、**给客服端**（知识库/高危应答卡/随箱用法卡/50 人盲测）。
 5. **白皮书级视觉交付（去大表格化）**
    - 采用醉清风克制高级色系（纯白底 + 醉清风粉 `#e64d6a` + 深墨炭黑 `#191d24` + 蓝绿温和色 `#1f6f78`）。
-   - 单 HTML 文件内置 `body.public-mode .internal-only { display: none }` **一键切换「内部完整版 / 群内汇报版」**，并导出内联资源的单文件独立版，确保钉钉/微信转发离线打开不破图。
+   - 内部 HTML 仅限内部查看。群内另生成独立简报，分享前复核可见字段和文件源文。
 6. **蓝军自检与零残留清洗**
    - 每张图、每条结论都在文末挂载**底层数据源验证索引**（精确到 Excel 文件名与 Sheet 名）。
    - 每次根据反馈修正口径（如补齐新质检报告、产研确认停用某成分）后，**全盘检索所有 HTML / MD / Excel / 钉钉在线文档，确认旧数字和旧表述 0 残留**，在原稿迭代，不无故制造一堆新版本文件。
